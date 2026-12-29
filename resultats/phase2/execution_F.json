@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-12-29T11:21:19.843674+00:00",
+  "entrees": {
+    "ecarts": "72a2a14cc839a99f9684eed9c114dbbef606f1b7f80cb114c4e679eaf40e5526",
+    "gel": "eefd533b17ff634c9a3b57ed17cb17857c6312e01239d2a7c15aec5bb6055ff2",
+    "manifeste_E7": "fd31cce2732ed80f41ccd1844dbfd4e123808a125df0a50a2747cec63b4d3de5",
+    "version": "CN04-F-v1"
+  },
+  "environnement": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.14.4",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "predictions": "69eb9842175e5067a48e361462bf37f0821f048cc265acf8f60a661543dd09a1"
+}

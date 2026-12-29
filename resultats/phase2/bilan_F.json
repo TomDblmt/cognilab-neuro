@@ -1,0 +1,44 @@
+{
+  "AUC_vs_EEG": {
+    "IC_bas": 0.030920800406821648,
+    "IC_haut": 0.045110990582764694,
+    "différence": 0.0378182078720038,
+    "n": 168.0
+  },
+  "AUC_vs_comportement": {
+    "IC_bas": 0.01838735790333694,
+    "IC_haut": 0.033136256374435215,
+    "différence": 0.025676121155722306,
+    "n": 168.0
+  },
+  "BA_vs_EEG": {
+    "IC_bas": 3.703531649269615,
+    "IC_haut": 5.664919522357582,
+    "différence": 4.680256241510821,
+    "n": 168.0
+  },
+  "FP_fusion_pct": 9.783731784658139,
+  "candidats": 170,
+  "cible_FP_atteinte": false,
+  "entrees": {
+    "ecarts": "72a2a14cc839a99f9684eed9c114dbbef606f1b7f80cb114c4e679eaf40e5526",
+    "gel": "eefd533b17ff634c9a3b57ed17cb17857c6312e01239d2a7c15aec5bb6055ff2",
+    "manifeste_E7": "fd31cce2732ed80f41ccd1844dbfd4e123808a125df0a50a2747cec63b4d3de5",
+    "version": "CN04-F-v1"
+  },
+  "evaluables": 168,
+  "evalues": 168,
+  "exclus": [
+    "sub-2078",
+    "sub-2083"
+  ],
+  "principal": {
+    "IC_bas": 7.4369946298284795,
+    "IC_haut": 10.34003934047275,
+    "différence": 8.873182772740595,
+    "n": 168.0
+  },
+  "une_seule_classe": [],
+  "verdict": "Gain moyen soutenu selon le critère fixé.",
+  "version": "CN04-F-v1"
+}
