@@ -1,0 +1,16 @@
+# Versions relevées dans les notebooks et les protocoles figés (Python 3.14.4, Windows, CPU)
+universal-brain==0.1.1
+neuralset==0.5.0
+torch==2.16.0
+mne==1.13.2
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+# Versions non relevées
+threadpoolctl
+requests
+huggingface_hub
+jupyter
+socksio
