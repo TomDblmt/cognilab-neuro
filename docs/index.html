@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cognilab Neuro · Tom Dablemont</title>
+<meta name="description" content="Projet personnel de Tom Dablemont : l'EEG aide-t-il à repérer une erreur de réponse, chez une personne que le modèle n'a jamais vue ?">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sign:#ffcc26;--tar:#17130a;--bg:light-dark(#fff,#17130a);--ink:light-dark(#17130a,#fbf4e1);--soft:light-dark(#5d5647,#c3b99f);--line:light-dark(#d9d3c4,#453e2e);--gain:light-dark(#4527b0,#ab98ff);--loss:light-dark(#c4261b,#ff7b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-weight:900;font-size:clamp(34px,4.6vw,52px);line-height:1.05;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1.1;max-width:22em;text-wrap:balance}
+h3{font-weight:800;font-size:19px;line-height:1.3}
+p{max-width:66ch}a{color:inherit}
+small,.note{font-size:14px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--gain);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sign);color:var(--tar);padding-top:18px}
+.hero :focus-visible{outline-color:var(--tar)}
+.top{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;margin-bottom:clamp(24px,4vw,52px);font-weight:600}
+.top b{font-weight:900;margin-right:auto}
+.top a{padding:10px 0;text-decoration:none}.top a:hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(26px,4vw,60px);align-items:center}
+.lead p{margin-top:18px;font-size:19px}
+.task{background:var(--tar);color:var(--sign);border-radius:22px;padding:22px}
+.task p{margin:0;font-size:17px;color:#fff;min-height:3.1em}
+#arrows{display:block;width:100%;height:auto;margin:14px 0 20px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.keys button{font:800 18px Overpass,Arial,sans-serif;min-height:56px;border:0;border-radius:12px;background:var(--sign);color:var(--tar);cursor:pointer}
+.keys button:hover{background:#fff}.task :focus-visible{outline-color:#fff}
+.task small{display:block;color:#d8cba4;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 40px;margin-top:clamp(28px,4vw,52px);border-top:4px solid var(--tar);padding-top:20px}
+.figs dt{font-weight:900;font-size:clamp(38px,5vw,56px);line-height:1}
+.figs dd{margin-top:6px}
+</style>
+<header class="band hero"><div class="in">
+<nav class="top" aria-label="Sections"><b>Cognilab Neuro</b><a href="#methode">Méthode</a><a href="#resultats">Résultats</a><a href="#limites">Limites</a><a href="#role">Mon rôle</a><a href="#contact">Code et contact</a></nav>
+<div class="lead">
+<div>
+<h1>L'EEG aide à repérer des erreurs que le comportement seul laisse passer</h1>
+<p>Quand on se trompe de touche, l'activité électrique du cerveau change-t-elle assez pour qu'un modèle reconnaisse l'erreur chez une personne qu'il n'a jamais vue ? J'ai testé l'idée sur des données publiques.</p>
+<p><b>Tom Dablemont</b>, Master 1 TECH, Université de Bordeaux. Projet personnel, 2026.</p>
+</div>
+<div class="task" role="group" aria-label="Essai de la tâche des flèches">
+<p id="msg" aria-live="polite">Dans quel sens pointe la flèche du milieu ? Répondez pour lancer dix essais.</p>
+<svg id="arrows" viewBox="0 0 500 110" role="img" aria-label="Cinq flèches. Celle du milieu pointe à droite, les autres à gauche."></svg>
+<div class="keys"><button id="left">Gauche</button><button id="right">Droite</button></div>
+<small>Version simplifiée de la tâche des participants. Rien n'est enregistré.</small>
+</div>
+</div>
+<dl class="figs">
+<div><dt>+8,9 points</dt><dd>de réussite équilibrée quand on ajoute l'EEG au comportement (IC 95 % : 7,4 à 10,3)</dd></div>
+<div><dt>168</dt><dd>personnes testées, dans une autre étude et avec un autre casque</dd></div>
+<div><dt>9,8 %</dt><dd>de fausses alertes, pour une cible de 5 % : elle est manquée</dd></div>
+</dl>
+</div></header>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;margin:30px 0 clamp(40px,5vw,64px);padding:0;list-style:none;border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.flow li{padding:22px;box-shadow:0 0 0 1.5px var(--ink)}
+.flow li:last-child{background:var(--sign);color:var(--tar)}
+.flow p{margin-top:8px;font-size:16px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 44px;margin-top:26px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;max-width:300px;margin:12px 0;align-content:flex-start}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--gain)}
+.sets b{font-weight:900;font-size:40px;line-height:1}
+</style>
+<main>
+<section class="band" id="methode"><div class="in">
+<h2>Deux indices sont combinés pour décider si la réponse est une erreur</h2>
+<ol class="flow">
+<li><h3>Le comportement</h3><p>Le temps de réaction et le type d'essai. Ces deux informations suffisent déjà à repérer une partie des erreurs.</p></li>
+<li><h3>L'EEG, lu par UBM</h3><p>Les 500 ms qui suivent l'appui passent par Universal Brain Model, un modèle pré-entraîné de Meta. Ses poids restent figés.</p></li>
+<li><h3>Une moyenne, puis un seuil</h3><p>Chaque source donne un score. On en fait la moyenne : au-dessus du seuil, le système signale une erreur.</p></li>
+</ol>
+<h2>Tout a été réglé sur 8 personnes, puis figé avant les tests</h2>
+<div class="sets" id="sets"></div>
+</div></section>
+
+<style>
+.res{border-top:3px solid var(--ink)}
+.res figure{margin-top:26px}
+#chart{display:block;width:100%;height:clamp(280px,38vw,420px)}
+#chart text{font:600 14px Overpass,Arial,sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px 60px;margin-top:clamp(40px,5vw,64px)}
+.two h3{font-size:23px;font-weight:900}
+.bars{margin:20px 0 14px;display:grid;gap:14px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-weight:600}
+.bars span:last-child{grid-column:1/-1;height:18px;background:var(--line);position:relative}
+.bars i{position:absolute;inset:0 auto 0 0;background:var(--soft)}
+.bars .on{font-weight:900}.bars .on i{background:var(--gain)}.bars .bad i{background:var(--loss)}
+.bars u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+</style>
+<section class="band res" id="resultats"><div class="in">
+<h2>Dans l'étude externe, 140 personnes sur 168 y gagnent</h2>
+<figure><svg id="chart" role="img" aria-label="Gain par personne, du plus faible, moins 36,8 points, au plus fort, plus 38,6 points. Moyenne : plus 8,9 points."></svg>
+<figcaption class="note">Une barre par personne : réussite équilibrée avec EEG et UBM, moins celle du comportement seul, en points.</figcaption></figure>
+<div class="two">
+<div><h3>Seul, l'EEG ne suffit pas : c'est la combinaison qui aide</h3>
+<div class="bars" id="b1"></div>
+<p class="note">Réussite équilibrée dans l'étude externe : moyenne entre les erreurs détectées et les bonnes réponses reconnues. Le trait marque 50 %, le score d'un modèle qui répond toujours « correct ».</p></div>
+<div><h3>Le point faible : trop de fausses alertes</h3>
+<div class="bars" id="b2"></div>
+<p class="note">Part des bonnes réponses signalées à tort. Le trait marque la cible de 5 %. Les seuils réglés sur 8 personnes se transfèrent mal à une autre étude.</p>
+<p style="margin-top:18px">Le gain ne vient pas seulement de ce réglage. À 5 % de fausses alertes pour chaque méthode, la combinaison repère encore 8,7 points d'erreurs de plus. Cette vérification, ajoutée après coup, est exploratoire.</p></div>
+</div>
+</div></section>
+
+<style>
+.lim{background:var(--tar);color:#fbf4e1}
+:root[data-theme=dark] .lim{background:#2a2312}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lim{background:#2a2312}}
+.lim ul{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 48px}
+.lim h3{color:var(--sign)}.lim li p{margin-top:6px}
+.role .two{margin-top:28px}.role ul{padding-left:1.1em;margin-top:12px}.role li{margin-bottom:10px;max-width:60ch}.role li::marker{color:var(--gain)}
+footer{background:var(--sign);color:var(--tar)}footer p{max-width:80ch;margin-top:10px;font-size:15px}
+footer h2{font-size:26px}
+</style>
+<section class="band lim" id="limites"><div class="in">
+<h2>Ce que ce projet ne prouve pas</h2>
+<ul>
+<li><h3>L'origine du signal</h3><p>Des mouvements ou des clignements peuvent contribuer aux scores. Rien ne montre que le modèle mesure la conscience de l'erreur.</p></li>
+<li><h3>Un usage réel</h3><p>L'analyse se fait après l'appui, sur des signaux déjà enregistrés. Elle n'a aucune valeur médicale.</p></li>
+<li><h3>Un protocole parfait</h3><p>Deux personnes sur 170 ont été écartées pour un capteur saturé, avant tout score, alors que le protocole prévoyait de les mettre en attente. Dans le pire des cas, le gain serait de 7,6 points.</p></li>
+</ul>
+</div></section>
+
+<section class="band role" id="role"><div class="in">
+<h2>Mon rôle, et celui de l'IA</h2>
+<div class="two">
+<div><h3>Mes choix</h3><ul>
+<li>Étudier la détection d'erreurs, à partir de notions vues en cours.</li>
+<li>Ne pas m'arrêter aux 8 personnes du pilote et tester sur 32 autres.</li>
+<li>Explorer de plus près certaines périodes du signal, repérées sur les graphiques.</li>
+<li>Écarter les deux enregistrements au capteur saturé.</li>
+<li>Comparer les méthodes et les phases pour interpréter les résultats.</li>
+</ul></div>
+<div><h3>L'aide de l'IA</h3><ul>
+<li>Elle a écrit une grande partie du code, que je n'aurais pas pu produire seul à ce niveau.</li>
+<li>Elle a proposé la validation sur une autre étude, que j'ai retenue.</li>
+<li>Elle m'a aidé pour les interprétations les plus poussées et pour la rédaction, dont celle de cette page.</li>
+</ul></div>
+</div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="in">
+<h2>Voir le code</h2>
+<p style="font-size:19px;font-weight:800;margin-bottom:36px;overflow-wrap:anywhere"><a href="https://github.com/TomDblmt/cognilab-neuro">github.com/TomDblmt/cognilab-neuro</a></p>
+<h2>Me contacter</h2>
+<p style="font-size:19px;font-weight:800;margin-bottom:36px;overflow-wrap:anywhere"><a href="mailto:tom.dablemont@gmail.com">tom.dablemont@gmail.com</a></p>
+<h2>Données et outils</h2>
+<p><a href="https://doi.org/10.1016/j.neuroimage.2020.117465">ERP CORE</a>, Kappenman et coll., 2021 (adaptations sous CC BY-SA 4.0). <a href="https://doi.org/10.18112/openneuro.ds004883.v1.0.1">OpenNeuro ds004883</a>, Clayson et Larson (CC0). <a href="https://github.com/facebookresearch/universal-brain">Universal Brain Model</a>, version Tiny (poids sous CC BY-NC 4.0).</p>
+<p>Analyses réalisées avec Python, MNE, PyTorch et scikit-learn.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),fr=n=>String(n).replace('.',',');
+$('sets').innerHTML=[[8,'Pilote','Apprentissage et choix des seuils'],[32,'Premier test','Même étude, personnes nouvelles'],[168,'Test externe','Autre équipe, autre casque, aucun réajustement']]
+ .map(([n,t,d])=>`<div><b>${n}</b><div class="dots" aria-hidden="true">${'<i></i>'.repeat(n)}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const bars=(rows,max,mark)=>rows.map(([l,v,c])=>`<div class="${c||''}"><span>${l}</span><span>${fr(v.toFixed(1))} %</span><span><i style="width:${v/max*100}%"></i><u style="left:${mark/max*100}%"></u></span></div>`).join('');
+$('b1').innerHTML=bars([['EEG seul',60.3],['UBM seul',63.8],['Comportement seul',68.8],['Comportement + EEG',73],['Comportement + UBM',77.7,'on']],100,50);
+$('b2').innerHTML=bars([['Comportement seul',6.5],['Comportement + EEG',9.7],['Comportement + UBM',9.8,'on bad']],12,5);
+
+const D=[-36.8,-13.1,-12.4,-11.5,-5.7,-3.9,-3.6,-3.3,-2.7,-2.4,-2.3,-2.1,-1.9,-1.8,-1.3,-1.1,-1,-1,-.8,-.7,-.5,-.4,-.2,-.2,-.2,-.1,-.1,0,.1,.3,1.2,1.2,1.2,1.3,1.8,1.9,2.5,2.7,2.8,3,3,3.1,3.2,3.3,3.6,3.6,3.7,3.8,3.8,4,4.3,4.4,4.5,4.6,4.6,4.9,4.9,5,5,5.2,5.3,5.5,5.5,5.6,5.6,5.7,5.7,6,6.3,6.4,6.4,6.7,6.9,7.2,7.4,7.5,7.5,7.6,7.7,7.7,7.9,7.9,7.9,8.2,8.7,8.9,9,9,9,9.2,9.2,9.3,9.4,9.4,9.5,9.8,9.8,9.8,9.8,9.9,9.9,10,10.2,10.3,10.6,10.6,10.6,10.8,10.8,11.1,11.1,11.2,11.2,11.4,11.4,11.4,11.6,11.8,11.9,12.1,13,13.4,13.4,13.5,13.8,14,14.1,14.2,14.2,14.3,14.3,14.3,14.5,14.7,16.2,16.2,16.3,17.2,17.6,18,18.2,18.3,18.6,18.8,19,19.2,19.6,20.2,20.2,20.6,20.9,21,21.8,22,22.1,22.8,23.1,23.6,23.7,25,25,27.3,28.3,31.3,33.8,33.8,34.1,38.6];
+const svg=$('chart');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const y=v=>12+(42-v)/82*(H-24),s=W/D.length;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=D.map((v,i)=>`<rect x="${i*s}" y="${Math.min(y(0),y(v))}" width="${Math.max(1,s*.74)}" height="${Math.max(1.5,Math.abs(y(v)-y(0)))}" fill="var(--${i<28?'loss':'gain'})"/>`).join('')
+ +`<path d="M0 ${y(0)}H${W}" stroke="var(--ink)" stroke-width="2"/><path d="M0 ${y(8.9)}H${W}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>`
+ +`<text x="0" y="${y(8.9)-9}">Moyenne : +8,9</text><text x="${W}" y="${y(0)+24}" text-anchor="end">140 personnes : l'EEG aide</text><text x="${s*4+10}" y="${y(-36.8)}">28 personnes : l'EEG n'aide pas</text>`};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+// Tâche des flèches
+const A=$('arrows'),M=$('msg');
+const chev=(x,d,c)=>`<path transform="translate(${x} 55) scale(${d} 1)" d="M-30 -42H2L34 0L2 42H-30L2 0Z" fill="${c}"/>`;
+const word=d=>d>0?'droite':'gauche';
+const show=(m,f)=>{A.innerHTML=[0,1,2,3,4].map(i=>chev(50+i*100,i===2?m:f,i===2?'#fff':'#ffcc26')).join('');A.setAttribute('aria-label',`Cinq flèches. Celle du milieu pointe à ${word(m)}, les autres à ${word(f)}.`)};
+const blank=()=>{A.innerHTML='<path d="M235 55h30M250 40v30" stroke="#fff" stroke-width="6"/>';A.setAttribute('aria-label','Préparez-vous')};
+let cur=[1,-1],phase='demo',t0=0,log=[],plan=[];
+const next=()=>{blank();phase='wait';setTimeout(()=>{cur=plan[log.length];show(...cur);phase='go';requestAnimationFrame(()=>t0=performance.now())},700)};
+const mean=a=>a.length?Math.round(a.reduce((s,r)=>s+r.t,0)/a.length):null;
+const start=()=>{log=[];plan=[1,-1].flatMap(m=>[[m,m],[m,-m],[m,m],[m,-m]]).concat([[1,-1],[-1,-1]]);
+ for(let i=plan.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[plan[i],plan[j]]=[plan[j],plan[i]]}next()};
+const answer=d=>{
+ if(phase==='wait')return;
+ if(phase==='go'){
+  log.push({ok:d===cur[0],same:cur[0]===cur[1],t:performance.now()-t0});
+  if(log.length<plan.length){M.textContent=`${log.at(-1).ok?'Juste':'Erreur'}. Essai ${log.length+1} sur ${plan.length}.`;return next()}
+  const ok=log.filter(r=>r.ok),a=mean(ok.filter(r=>r.same)),b=mean(ok.filter(r=>!r.same));
+  M.textContent=`${ok.length} bonnes réponses sur ${log.length}.`+(a&&b?` Temps moyen : ${a} ms quand les flèches concordent, ${b} ms sinon.`:'')+' Répondez pour recommencer.';
+  phase='end';cur=[1,-1];show(...cur);return}
+ M.textContent=(d===cur[0]?'Juste':'Erreur : elle pointait à '+word(cur[0]))+'. Répondez le plus vite possible.';start()};
+$('left').onclick=()=>answer(-1);$('right').onclick=()=>answer(1);
+document.querySelector('.task').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.repeat){e.preventDefault();answer(d)}});
+show(...cur);
+}
+</script>
+</body>
+</html>
