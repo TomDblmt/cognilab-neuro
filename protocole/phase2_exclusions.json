@@ -1,0 +1,31 @@
+{
+  "critere": "Au moins une fenêtre EEG de 500 ms entièrement comprise dans un plateau constant prolongé d'au moins une seconde sur une électrode identifiée comme défectueuse.",
+  "dataset": "ds004883",
+  "duree_fenetre_s": 0.5,
+  "effectif_final": 168,
+  "effectif_initial": 170,
+  "exclusions": [
+    "sub-2078",
+    "sub-2083"
+  ],
+  "frequence_originale_hz": 500,
+  "gel_extraction": "eefd533b17ff634c9a3b57ed17cb17857c6312e01239d2a7c15aec5bb6055ff2",
+  "interpolation": false,
+  "modification_caches": false,
+  "motif": "Dérive majeure et saturation prolongée avec contribution à la projection spatiale.",
+  "phase": 2,
+  "plateau_minimal_s": 1.0,
+  "portee": "Contrôle ciblé des deux électrodes préalablement identifiées comme anormales.",
+  "projet": "Cognilab Neuro 04",
+  "sites_apres": {
+    "BYU": 115,
+    "USF": 53
+  },
+  "sites_avant": {
+    "BYU": 117,
+    "USF": 53
+  },
+  "type_controle": "Contrôle EEG post-extraction",
+  "version_extraction": "CN04-E-v1",
+  "version_qc": "CN04-E7-QC-v1"
+}

@@ -1,0 +1,19 @@
+{
+  "asymetrie": "Le critère d'exclusion n'avait été examiné que chez les deux participants signalés.",
+  "candidats": 170,
+  "ecart": "Le protocole D prévoyait une mise en attente des canaux de médiane crête à crête nulle, sans exclusion. Deux participants ont été exclus en E6 pour saturation prolongée, avant tout score externe. L'évaluation porte sur 168 candidats sur 170 et ne doit pas être présentée comme complète.",
+  "evalues": 168,
+  "exclus": [
+    "sub-2078",
+    "sub-2083"
+  ],
+  "gel": "eefd533b17ff634c9a3b57ed17cb17857c6312e01239d2a7c15aec5bb6055ff2",
+  "manifeste_E7": "fd31cce2732ed80f41ccd1844dbfd4e123808a125df0a50a2747cec63b4d3de5",
+  "repere_sensibilite_pct": 10.0,
+  "sensibilite_sans": [
+    "sub-2034",
+    "sub-2069",
+    "sub-2123"
+  ],
+  "version": "CN04-F-v1"
+}

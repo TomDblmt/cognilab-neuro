@@ -1,0 +1,11 @@
+{
+  "date_utc": "2026-12-28T18:11:20.647043+00:00",
+  "sha256": {
+    "modeles_figes.npz": "2d4adc94c2395fe04aa5aceff250af3a37ccdf8b12a333f3064315f43b68dcd9",
+    "plan.md": "2ec74a0265e654835f777d203879a8837aceef20a7996b958a7397a3b91c64f1",
+    "projection_C.npz": "378a59332b0514f6a52188a2158dc39554681a15f1ae9252ba0325be0b732813",
+    "protocole_D.json": "c8f614fdf661a2d41d922526aac0d96529be4ce7183266280b22122827337cd8",
+    "regles_exactes.json": "04fdacfbfbddae21213adf1f408977ae237bbbd0b0dd5086d1760947e8ffdfdf",
+    "test_170.csv": "bb044a4a1eb25ec729dcb896edee3dcdfa0f874c5cded2bdad08f119730ba26d"
+  }
+}
